@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiwiHere</title>
+<meta name="description" content="KiwiHere: open-source language models.">
+<meta property="og:title" content="KiwiHere">
+<meta property="og:description" content="Open-source language models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23a3e635'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230e120b'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0d110a;
+    --surface: #141a0f;
+    --line: #232d1b;
+    --ink: #eef3e4;
+    --muted: #93a187;
+    --lime: #a3e635;
+    --kiwi: #84cc16;
+    --on-lime: #0d110a;
+    --glow: rgba(163, 230, 53, .14);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f9f0;
+      --surface: #ffffff;
+      --line: #dde5cc;
+      --ink: #17210f;
+      --muted: #5b6a4d;
+      --lime: #4d7c0f;
+      --kiwi: #65a30d;
+      --on-lime: #ffffff;
+      --glow: rgba(132, 204, 22, .16);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(60rem 28rem at 50% -10rem, var(--glow), transparent 70%),
+      var(--bg);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; letter-spacing: -.01em; text-decoration: none;
+  }
+  .dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--lime);
+    box-shadow: inset 0 0 0 4px var(--lime), inset 0 0 0 9px var(--bg);
+    outline: 2px solid var(--lime); outline-offset: 0;
+  }
+  nav { display: flex; gap: 22px; font-size: .92rem; }
+  nav a { color: var(--muted); text-decoration: none; transition: color .15s; }
+  nav a:hover { color: var(--lime); }
+
+  /* Hero */
+  .hero { padding: 11vh 0 8vh; }
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .8rem; color: var(--lime); letter-spacing: .08em;
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(3rem, 10vw, 5.2rem);
+    line-height: 1; letter-spacing: -.045em;
+    margin: 0 0 22px; font-weight: 800;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--lime), var(--kiwi) 60%, #d9f99d);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  @media (prefers-color-scheme: light) {
+    h1 em { background: linear-gradient(100deg, #3f6212, var(--kiwi)); -webkit-background-clip: text; background-clip: text; }
+  }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0 0 34px; }
+
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: .95rem;
+    text-decoration: none; border: 1px solid var(--line);
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
+  .btn.primary:hover { background: var(--kiwi); border-color: var(--kiwi); }
+  .btn.ghost { background: var(--surface); }
+  .btn.ghost:hover { border-color: var(--lime); }
+
+  /* Sections */
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .8rem; font-weight: 500; text-transform: uppercase;
+    letter-spacing: .14em; color: var(--muted); margin: 0 0 22px;
+  }
+  h2::before { content: "/ "; color: var(--lime); }
+
+  .card {
+    display: block; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px 24px;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--lime); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card h3 {
+    margin: 0; font-size: 1.1rem; letter-spacing: -.01em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600;
+  }
+  .card p { margin: 8px 0 14px; color: var(--muted); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .72rem; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .chip.accent { color: var(--lime); border-color: color-mix(in srgb, var(--lime) 45%, transparent); }
+  .arrow { color: var(--lime); font-weight: 700; }
+
+  .about p { margin: 0 0 14px; max-width: 38rem; }
+  .about p:last-child { margin-bottom: 0; }
+
+  footer {
+    padding: 36px 0 56px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    color: var(--muted); font-size: .85rem;
+  }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--lime); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="brand" href="#"><span class="dot" aria-hidden="true"></span>KiwiHere</a>
+    <nav>
+      <a href="#models">Models</a>
+      <a href="#about">About</a>
+      <a href="https://huggingface.co/KiwiHere">Hugging Face</a>
+      <a href="https://github.com/KiwiHere">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">OPEN-SOURCE MODELS</p>
+    <h1>Kiwi<em>Here</em></h1>
+    <p class="lead">I build and release open-source language models, and share what I learn along the way.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://huggingface.co/KiwiHere">Browse models</a>
+      <a class="btn ghost" href="https://github.com/KiwiHere">View GitHub</a>
+    </div>
+  </div>
+
+  <section id="models">
+    <h2>Models</h2>
+    <a class="card" href="https://huggingface.co/KiwiHere/Qwen3-1.7B-Abliterated">
+      <div class="card-top">
+        <h3>Qwen3-1.7B-Abliterated</h3>
+        <span class="arrow">↗</span>
+      </div>
+      <p>Qwen3-1.7B with refusal behavior removed through abliteration. Small, fast, and easy to run locally.</p>
+      <div class="chips">
+        <span class="chip accent">Hugging Face</span>
+        <span class="chip">1.7B</span>
+        <span class="chip">Abliterated</span>
+      </div>
+    </a>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>I'm KiwiHere. I started out on Hugging Face and later expanded to GitHub, and this site ties everything together in one place.</p>
+    <p>Everything I release is open source. New models and datasets show up on Hugging Face first.</p>
+  </section>
+
+  <footer>
+    <span>© <span id="y"></span> KiwiHere</span>
+    <span>
+      <a href="https://huggingface.co/KiwiHere">Hugging Face</a> ·
+      <a href="https://github.com/KiwiHere">GitHub</a>
+    </span>
+  </footer>
+
+</div>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
